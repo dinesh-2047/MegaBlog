@@ -17,7 +17,7 @@ export class Service {
    }
 
 
-   async createPost({title, slug , content , featuredImage , status , userId}) {
+    async createPost({title, slug , content , featuredImage , status , userId, authorName}) {
     // console.table("data", [title, slug, content , featuredImage, status, userId]);
         try {
              return await this.databases.createDocument(
@@ -30,6 +30,7 @@ export class Service {
                     featuredImage, 
                     status, 
                     userId,
+                    authorName,
                 }
              )
         } catch (error) {
@@ -39,7 +40,7 @@ export class Service {
 
 
 
-   async updatePost(slug , {title, content , featuredImage , status }) {
+    async updatePost(slug , {title, content , featuredImage , status, authorName }) {
           try {
 
             return await this.databases.updateDocument(
@@ -50,7 +51,8 @@ export class Service {
                     title, 
                     content, 
                     featuredImage, 
-                    status
+                    status,
+                    authorName,
                 }
             )
             

@@ -43,23 +43,26 @@ const Header = () => {
 
   return (
     <div>
-      <header className='py-3 bg-gray-500 '>
-
+      <header className='glass-nav sticky top-0 z-40'>
           <Container>
-            <nav className='flex'>
-              <div className='mr-4'>
-                <Link to='/'>
-                <Logo width='70px'/>
+            <nav className='flex items-center gap-4 py-3'>
+              <div className='mr-2 flex items-center gap-3'>
+                <Link to='/' className='flex items-center gap-3'>
+                  <Logo width='70px'/>
+                  <span className='hidden text-lg font-semibold tracking-tight text-[var(--text)] md:inline'>MegaBlog</span>
                 </Link>
               </div>
       
-        <ul className='flex ml-auto'>
+        <ul className='flex flex-wrap items-center gap-2 ml-auto'>
             {navItems.map((item)=>
                   item.active ? (
                     <li key={item.name}>
-                      <button onClick={() => navigate(item.slug)}
-                      className='inline-block px-6 py-2 duration-200 hover:bg-blue-100 rounded-full'
-                      >{item.name}</button>
+                      <button
+                        onClick={() => navigate(item.slug)}
+                        className='inline-flex items-center rounded-full px-4 py-2 text-sm font-medium text-[var(--muted)] transition hover:bg-[color:var(--accent-soft)] hover:text-[var(--text)]'
+                      >
+                        {item.name}
+                      </button>
                     </li>
                   ) : null
             )}
@@ -73,16 +76,9 @@ const Header = () => {
 
 
         </ul>
-               
-
-
-
             </nav>
           </Container>
-
       </header>
-
-      
     </div>
   )
 }

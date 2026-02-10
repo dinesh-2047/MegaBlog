@@ -29,6 +29,7 @@ export default function PostForm({ post }) {
             const dbPost = await appwriteService.updatePost(post.$id, {
                 ...data,
                 featuredImage: file ? file.$id : undefined,
+                authorName: userData?.name,
             });
 
             if (dbPost) {
@@ -43,7 +44,11 @@ export default function PostForm({ post }) {
                 const fileId = file.$id;
                 data.featuredImage = fileId;
                 // console.log("data : ", data);
-                const dbPost = await appwriteService.createPost({ ...data, userId: userData.$id });
+                const dbPost = await appwriteService.createPost({
+                    ...data,
+                    userId: userData.$id,
+                    authorName: userData?.name,
+                });
 
                 if (dbPost) {
                     navigate(`/post/${dbPost.$id}`);
@@ -74,8 +79,8 @@ export default function PostForm({ post }) {
     }, [watch, slugTransform, setValue]);
 
     return (
-        <form onSubmit={handleSubmit(submit)} className="flex flex-wrap">
-            <div className="w-2/3 px-2">
+        <form onSubmit={handleSubmit(submit)} className="flex flex-col gap-6 lg:flex-row">
+            <div className="w-full lg:w-2/3 lg:px-2">
                 <Input
                     label="Title :"
                     placeholder="Title"
@@ -93,7 +98,7 @@ export default function PostForm({ post }) {
                 />
                 <RTE label="Content :" name="content" control={control} defaultValue={getValues("content")} />
             </div>
-            <div className="w-1/3 px-2">
+            <div className="w-full lg:w-1/3 lg:px-2">
                 <Input
                     label="Featured Image :"
                     type="file"
@@ -102,11 +107,11 @@ export default function PostForm({ post }) {
                     {...register("image", { required: !post })}
                 />
                 {post && (
-                    <div className="w-full mb-4">
+                    <div className="w-full mb-4 overflow-hidden rounded-2xl border border-[color:var(--border)]">
                         <img
                             src={appwriteService.getFilePreview(post.featuredImage)}
                             alt={post.title}
-                            className="rounded-lg"
+                            className="w-full object-cover"
                         />
                     </div>
                 )}

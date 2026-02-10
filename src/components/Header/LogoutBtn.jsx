@@ -13,7 +13,7 @@ function LogoutBtn() {
      }
   return (
     <div>
-      <button className='inline-block px-6 py-2 duration-200 hover:bg-blue-100 rounded-full'
+      <button className='inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-[var(--text)] transition hover:bg-[color:var(--accent-soft)]'
       onClick={logoutHandler}>Logout</button>
     </div>
   )
